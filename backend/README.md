@@ -2,6 +2,24 @@
 
 This `/backend` directory contains the production-grade Java Spring Boot + PostgreSQL backend implementing the exact REST API contract used by the Angular 21 SRM frontend.
 
+## Run in GitHub Codespaces
+
+1. Open the repository on GitHub → click **Code** → **Codespaces** → **Create codespace on main**.
+2. Wait for the devcontainer to finish setting up **Java 21, Maven, Node 22, and Docker** (ports `3000`, `8080`, `5432` auto-forward).
+3. Run the bootstrap script in the Codespaces terminal (auto-generates random `DB_PASSWORD` & `SRM_JWT_SECRET` in `backend/.env` and starts PostgreSQL 16):
+   ```bash
+   ./.devcontainer/start-codespace.sh
+   ```
+4. Start the **Java Spring Boot API** in Terminal 1:
+   ```bash
+   cd backend && set -a && source .env && set +a && mvn spring-boot:run -Dspring-boot.run.profiles=dev
+   ```
+5. Start the **Angular UI** (proxied to Spring Boot `:8080`) in Terminal 2:
+   ```bash
+   npx ng serve --port=3000 --host=0.0.0.0 --proxy-config proxy.conf.json
+   ```
+6. Create your first `SUPER_ADMIN` account once via `POST http://localhost:8080/api/v1/auth/bootstrap-admin`.
+
 ## Quick Start (Docker Compose)
 
 1. Copy environment template and set strong credentials:

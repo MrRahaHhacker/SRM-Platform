@@ -1,0 +1,45 @@
+{
+  "name": "SRM ERP (Angular 21 + Java 21 Spring Boot + PostgreSQL 16)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "installMaven": "true",
+      "jdkDistro": "tem"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": true
+    }
+  },
+  "forwardPorts": [3000, 8080, 5432],
+  "portsAttributes": {
+    "3000": {
+      "label": "SRM Angular UI",
+      "onAutoForward": "openPreview"
+    },
+    "8080": {
+      "label": "SRM Spring Boot API",
+      "onAutoForward": "notify"
+    },
+    "5432": {
+      "label": "PostgreSQL 16",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "angular.ng-template",
+        "bradlc.vscode-tailwindcss",
+        "ckolkman.vscode-postgres"
+      ]
+    }
+  },
+  "postCreateCommand": "npm install && chmod +x .devcontainer/start-codespace.sh",
+  "remoteUser": "vscode"
+}

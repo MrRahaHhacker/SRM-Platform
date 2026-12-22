@@ -9,6 +9,8 @@
 /tmp
 /out-tsc
 /bazel-out
+backend/target/
+backend/storage/
 
 # Node
 node_modules/

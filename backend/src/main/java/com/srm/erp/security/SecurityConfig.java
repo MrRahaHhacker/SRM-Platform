@@ -91,9 +91,9 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
         List<String> origins = securityProperties.corsAllowedOrigins();
         if (origins == null || origins.isEmpty()) {
-            config.setAllowedOrigins(List.of("http://localhost:3000"));
+            config.setAllowedOriginPatterns(List.of("http://localhost:3000"));
         } else {
-            config.setAllowedOrigins(origins.stream()
+            config.setAllowedOriginPatterns(origins.stream()
                     .filter(o -> o != null && !o.isBlank() && !"*".equals(o.trim()))
                     .map(String::trim)
                     .toList());
