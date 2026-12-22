@@ -1,0 +1,24 @@
+spring:
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+srm:
+  security:
+    cors-allowed-origins: ${SRM_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:4200}
+
+management:
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    com.srm.erp: DEBUG
+    org.springframework.security: INFO

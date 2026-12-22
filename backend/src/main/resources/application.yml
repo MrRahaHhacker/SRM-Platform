@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: srm-erp-backend
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/srm_erp}
+    username: ${DB_USERNAME:srm_app}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      leak-detection-threshold: 15000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 25
+        order_inserts: true
+        order_updates: true
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    validate-on-migrate: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+srm:
+  security:
+    jwt-secret: ${SRM_JWT_SECRET:}
+    jwt-issuer: ${SRM_JWT_ISSUER:srm-erp-backend}
+    access-token-ttl-seconds: ${SRM_ACCESS_TOKEN_TTL_SECONDS:900}
+    refresh-token-ttl-seconds: ${SRM_REFRESH_TOKEN_TTL_SECONDS:604800}
+    cors-allowed-origins: ${SRM_CORS_ALLOWED_ORIGINS:http://localhost:3000}
+    max-failed-logins: ${SRM_MAX_FAILED_LOGINS:5}
+    lockout-minutes: ${SRM_LOCKOUT_MINUTES:15}
+    login-rate-limit-per-minute: ${SRM_LOGIN_RATE_LIMIT_PER_MIN:20}
+    bootstrap-admin-email: ${SRM_BOOTSTRAP_ADMIN_EMAIL:}
+    bootstrap-admin-password: ${SRM_BOOTSTRAP_ADMIN_PASSWORD:}
+    bootstrap-admin-name: ${SRM_BOOTSTRAP_ADMIN_NAME:System Super Admin}
+  storage:
+    documents-dir: ${SRM_DOCUMENTS_DIR:/var/lib/srm/documents}
+    max-document-bytes: 10485760
+  sap:
+    enabled: ${SAP_INTEGRATION_ENABLED:false}
+    base-url: ${SAP_BASE_URL:}
+    allowed-hosts: ${SAP_ALLOWED_HOSTS:}
+    api-key: ${SAP_API_KEY:}
+    timeout-seconds: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: ${SWAGGER_ENABLED:false}
