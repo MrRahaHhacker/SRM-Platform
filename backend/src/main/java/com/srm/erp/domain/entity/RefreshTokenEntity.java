@@ -1,6 +1,8 @@
 package com.srm.erp.domain.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -17,7 +19,8 @@ public class RefreshTokenEntity {
     @JoinColumn(name = "user_id", nullable = false)
     private UserEntity user;
 
-    @Column(name = "token_hash", nullable = false, length = 64, unique = true)
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "token_hash", nullable = false, length = 64, unique = true, columnDefinition = "char(64)")
     private String tokenHash;
 
     @Column(name = "family_id", nullable = false)

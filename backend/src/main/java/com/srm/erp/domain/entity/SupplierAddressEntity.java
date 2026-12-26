@@ -1,6 +1,8 @@
 package com.srm.erp.domain.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.util.UUID;
 
 @Entity
@@ -28,7 +30,8 @@ public class SupplierAddressEntity {
     @Column(name = "postal_code", length = 20)
     private String postalCode;
 
-    @Column(name = "country_code", nullable = false, length = 2)
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "country_code", nullable = false, length = 2, columnDefinition = "char(2)")
     private String countryCode;
 
     public UUID getAddressId() { return addressId; }

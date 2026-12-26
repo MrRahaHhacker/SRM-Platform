@@ -1,6 +1,8 @@
 package com.srm.erp.domain.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -32,7 +34,8 @@ public class SupplierDocumentEntity {
     @Column(name = "size_bytes", nullable = false)
     private long sizeBytes;
 
-    @Column(name = "sha256_checksum", nullable = false, length = 64)
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "sha256_checksum", nullable = false, length = 64, columnDefinition = "char(64)")
     private String sha256Checksum;
 
     @Column(name = "version_number", nullable = false)
