@@ -77,13 +77,14 @@ public class GlobalExceptionHandler {
             HttpServletRequest req,
             Map<String, String> fieldErrors
     ) {
+        String correlationId = MDC.get(CorrelationIdFilter.MDC_KEY);
         ApiErrorResponse body = new ApiErrorResponse(
                 Instant.now(),
                 status.value(),
                 status.getReasonPhrase(),
                 message,
                 req.getRequestURI(),
-                MDC.getOrDefault(CorrelationIdFilter.MDC_KEY, ""),
+                correlationId != null ? correlationId : "",
                 fieldErrors
         );
         return ResponseEntity.status(status).body(body);

@@ -117,13 +117,14 @@ public class SecurityConfig {
     ) throws java.io.IOException {
         res.setStatus(status.value());
         res.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        String correlationId = MDC.get(CorrelationIdFilter.MDC_KEY);
         ApiErrorResponse body = new ApiErrorResponse(
                 Instant.now(),
                 status.value(),
                 status.getReasonPhrase(),
                 message,
                 path,
-                MDC.getOrDefault(CorrelationIdFilter.MDC_KEY, ""),
+                correlationId != null ? correlationId : "",
                 Map.of()
         );
         objectMapper.writeValue(res.getOutputStream(), body);
